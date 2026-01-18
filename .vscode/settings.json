@@ -1,0 +1,27 @@
+{
+  "files.exclude": {
+    "**/.git": true,
+    "**/__pycache__": true,
+    "**/.venv": true,
+    "**/.ruff_cache": true,
+    "**/.pytest_cache": true,
+  },
+  "search.exclude": {
+    "**/vector_stores": true,
+    "**/data": true,
+    "**/.git": true,
+    "**/__pycache__": true,
+    "**/.venv": true,
+    "**/.ruff_cache": true,
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/vector_stores/**": true,
+    "**/data/**": true,
+    "**/.git/**": true,
+    "**/__pycache/**": true,
+    "**/.venv/**": true,
+    "**/.ruff_cache/**": true,
+    "**/.pytest_cache/**": true,
+  }
+}

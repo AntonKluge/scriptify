@@ -1,0 +1,13 @@
+---
+description:
+globs: *.py
+alwaysApply: false
+---
+When editing Python files, always document function parameters using Sphinx/reST style for public functions:
+
+- Write a short description of the function, but keep it short, no examples or the likes.
+- Use `:param <name>: <description>`
+- (Optionally) Use `:type <name>: <type>` for explicit typing when no type hints are given.
+- Use `:return:` and `:rtype:` (type only if no return type is given) for return documentation
+- Place the docstring immediately after the `def` line, enclosed in triple quotes
+- Ensure each parameter in the signature is described; avoid free‑form prose instead of structured tags

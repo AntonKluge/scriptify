@@ -1,0 +1,7 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+- Use poetry to manage dependencies, do not write requirements.txt files or else.-
+- Do not provide example usage files where you show of how it would work, just explain.-

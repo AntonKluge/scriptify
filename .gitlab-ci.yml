@@ -1,0 +1,65 @@
+image: python:3.11-slim
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  POETRY_HOME: "/opt/poetry"
+  POETRY_VIRTUALENVS_IN_PROJECT: "true"
+
+cache:
+  paths:
+    - .cache/pip
+    - .venv
+
+stages:
+  - lint
+  - security
+  - test
+
+.poetry-setup: &poetry-setup
+  before_script:
+    - pip install poetry
+    - poetry install --no-interaction
+
+black:
+  stage: lint
+  <<: *poetry-setup
+  script:
+    - poetry run black --check src/ tests/
+
+isort:
+  stage: lint
+  <<: *poetry-setup
+  script:
+    - poetry run isort --check-only --profile black src/ tests/
+
+ruff:
+  stage: lint
+  <<: *poetry-setup
+  script:
+    - poetry run ruff check src/ tests/
+
+pyright:
+  stage: lint
+  <<: *poetry-setup
+  script:
+    - poetry run pyright
+
+bandit:
+  stage: security
+  <<: *poetry-setup
+  script:
+    - poetry run bandit -r -c pyproject.toml src/scriptify
+
+xenon:
+  stage: lint
+  <<: *poetry-setup
+  script:
+    - poetry run xenon --max-absolute=C --max-modules=C --max-average=B src/
+  allow_failure: true
+
+pytest:
+  stage: test
+  <<: *poetry-setup
+  script:
+    - poetry run pytest -q -m "not slow"
+  coverage: '/TOTAL.*\s+(\d+%)/'

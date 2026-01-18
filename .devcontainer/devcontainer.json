@@ -1,0 +1,22 @@
+{
+    "name": "python-poetry",
+    "build": {
+        "context": ".",
+        "dockerfile": "Dockerfile"
+      },
+    "runArgs": ["--gpus", "all"],
+    "customizations": {
+      "vscode": {
+        "extensions": [
+          "ms-python.python",
+          "ms-python.vscode-pylance",
+          "ms-toolsai.jupyter",
+          "charliermarsh.ruff",
+          "njpwerner.autodocstring"
+        ],
+        "settings": {
+          "terminal.integrated.shell.linux": "/bin/bash"
+        }
+      }
+    }
+  }

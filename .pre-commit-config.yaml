@@ -1,0 +1,80 @@
+# .pre-commit-config.yaml — April 2025
+# Install with:  pre-commit install
+# Run manually:  pre-commit run --all-files
+
+minimum_pre_commit_version: "3.5.0"
+
+repos:
+  # --- Formatting & style ----------------------------------------------------
+  - repo: https://github.com/psf/black
+    rev: 25.1.0          # latest stable
+    hooks:
+      - id: black
+        language_version: python3.11  # keep in sync with project minimum
+
+  - repo: https://github.com/pycqa/isort
+    rev: 6.0.1
+    hooks:
+      - id: isort
+        args: ["--profile", "black"]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.11.13
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+
+  # --- Static & runtime correctness -----------------------------------------
+  - repo: local
+    hooks:
+      - id: pyright
+        name: pyright (static type checking)
+        entry: poetry run pyright
+        language: system
+        types: [python]
+        pass_filenames: false
+
+  # --- Security --------------------------------------------------------------
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.8.3
+    hooks:
+      - id: bandit
+        args: ["-r", "-c", "pyproject.toml", "src/scriptify"]     # recursive scan
+        exclude: "tests/.*"
+
+  # Note: Safety 3.x requires login - skipping dependency checks for now
+  # If you need security scanning, consider using safety < 3.0 or pip-audit
+
+  # --- Complexity / quality --------------------------------------------------
+  - repo: https://github.com/rubik/xenon
+    rev: v0.9.3
+    hooks:
+      - id: xenon
+        args: ['--max-absolute=C', '--max-modules=C', '--max-average=B']
+        exclude: ".history/.*"
+
+  # --- Misc hygiene ----------------------------------------------------------
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+      - id: check-added-large-files
+        args: ["--maxkb=2500"]
+
+  # --- Fast smoke tests on push ---------------------------------------------
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest (smoke suite)
+        entry: poetry run pytest -q -m "not slow"
+        language: system
+        pass_filenames: false
+        stages: [pre-push]         # only on git push, not every commit
+
+  # --- Commit message sanitization ------------------------------------------
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.2.0
+    hooks:
+        - id: conventional-pre-commit       # runs on every commit; comment out if too slow
